@@ -1,0 +1,59 @@
+{
+  "cities": [
+    {
+      "slug": "halifax",
+      "name": "Halifax",
+      "province": "NS",
+      "lat": 44.8811,
+      "lon": -63.5086,
+      "segments": [
+        {"stn_id": 6358, "climate_id": "8202250", "name": "HALIFAX STANFIELD INT'L A", "first_year": 1953, "last_year": 2012},
+        {"stn_id": 50620, "climate_id": "8202251", "name": "HALIFAX STANFIELD INT'L A", "first_year": 2012, "last_year": null}
+      ]
+    },
+    {
+      "slug": "montreal",
+      "name": "Montreal",
+      "province": "QC",
+      "lat": 45.4706,
+      "lon": -73.7408,
+      "segments": [
+        {"stn_id": 5415, "climate_id": "7025250", "name": "MONTREAL/PIERRE ELLIOTT TRUDEAU INTL A", "first_year": 1941, "last_year": 2013},
+        {"stn_id": 51157, "climate_id": "7025251", "name": "MONTREAL INTL A", "first_year": 2013, "last_year": null}
+      ]
+    },
+    {
+      "slug": "toronto",
+      "name": "Toronto",
+      "province": "ON",
+      "lat": 43.6767,
+      "lon": -79.6306,
+      "segments": [
+        {"stn_id": 5097, "climate_id": "6158733", "name": "TORONTO LESTER B. PEARSON INT'L A", "first_year": 1937, "last_year": 2013},
+        {"stn_id": 51459, "climate_id": "6158731", "name": "TORONTO INTL A", "first_year": 2013, "last_year": null}
+      ]
+    },
+    {
+      "slug": "calgary",
+      "name": "Calgary",
+      "province": "AB",
+      "lat": 51.1225,
+      "lon": -114.0133,
+      "segments": [
+        {"stn_id": 2205, "climate_id": "3031093", "name": "CALGARY INT'L A", "first_year": 1881, "last_year": 2012},
+        {"stn_id": 50430, "climate_id": "3031092", "name": "CALGARY INTL A", "first_year": 2012, "last_year": null}
+      ]
+    },
+    {
+      "slug": "vancouver",
+      "name": "Vancouver",
+      "province": "BC",
+      "lat": 49.1947,
+      "lon": -123.1839,
+      "segments": [
+        {"stn_id": 889, "climate_id": "1108447", "name": "VANCOUVER INT'L A", "first_year": 1937, "last_year": 2013},
+        {"stn_id": 51442, "climate_id": "1108395", "name": "VANCOUVER INTL A", "first_year": 2013, "last_year": null}
+      ]
+    }
+  ]
+}
