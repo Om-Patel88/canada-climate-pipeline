@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian climate, 1953 to today</title>
+  <meta name="description" content="Daily Environment Canada climate records for Halifax, Montreal, Toronto, Calgary and Vancouver since 1953.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- shared hatch fill for missing and incomplete data -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect class="hatch-bg" width="4" height="4"></rect>
+        <line class="hatch-line" x1="0" y1="0" x2="0" y2="4"></line>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="page-header">
+    <h1>Canadian climate, 1953 to today</h1>
+    <p class="intro">
+      Seventy years of daily temperature and precipitation from Environment Canada for five cities,
+      cleaned and summarised by a small Python pipeline.
+      <a href="https://github.com/Om-Patel88/canada-climate-pipeline">Source on GitHub</a>
+    </p>
+    <nav class="city-picker" id="city-picker" aria-label="Choose a city"></nav>
+  </header>
+
+  <div class="error" id="error" role="alert" hidden></div>
+
+  <main id="main">
+    <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+    <section class="panel">
+      <h2>Annual temperature anomaly</h2>
+      <p class="caption">How much warmer or colder each year was in <span class="city-name"></span> than the 1961-1990 average. The line is the average of the last ten years.</p>
+      <ul class="legend">
+        <li><span class="swatch swatch-warm"></span>warmer than 1961-1990</li>
+        <li><span class="swatch swatch-cold"></span>colder</li>
+        <li><span class="swatch swatch-line"></span>10-year mean</li>
+        <li><svg class="swatch" width="14" height="10" aria-hidden="true"><rect width="14" height="10" fill="url(#hatch)"></rect></svg>incomplete year, left out</li>
+      </ul>
+      <div class="chart" id="chart-anomaly"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>A year against normal</h2>
+        <div class="year-controls" role="group" aria-label="Choose a year">
+          <button type="button" id="year-prev" aria-label="Previous year">&larr;</button>
+          <label class="visually-hidden" for="year-select">Year</label>
+          <select id="year-select"></select>
+          <button type="button" id="year-next" aria-label="Next year">&rarr;</button>
+        </div>
+      </div>
+      <p class="caption">Each bar is one day's low to high in <span class="city-name"></span>, coloured by how far its mean was from normal. Grey band: the 1961-1990 normal range; thin lines: the all-time records for each date.</p>
+      <ul class="legend">
+        <li><span class="swatch swatch-band"></span>normal range</li>
+        <li><span class="swatch swatch-record"></span>record high and low</li>
+        <li><span class="swatch swatch-dot-high"></span>set or tied a record high</li>
+        <li><span class="swatch swatch-dot-low"></span>record low</li>
+      </ul>
+      <div class="chart" id="chart-year"></div>
+      <p class="note" id="year-summary"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Every month since 1953</h2>
+      <p class="caption">Each cell is one month's mean temperature in <span class="city-name"></span> compared with the same month in 1961-1990.</p>
+      <div class="legend-chart" id="legend-heat"></div>
+      <div class="heat-wrap">
+        <div class="heat-labels" id="heat-labels" aria-hidden="true"></div>
+        <div class="chart scroll-x" id="chart-heat" tabindex="0" aria-label="Monthly anomaly heatmap, scrolls sideways on small screens"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Precipitation</h2>
+      <p class="caption">Yearly precipitation in <span class="city-name"></span> as water: rain, plus snow and other precipitation once melted.</p>
+      <ul class="legend">
+        <li><span class="swatch swatch-rain"></span>rain</li>
+        <li><span class="swatch swatch-snow"></span>snow and other, as water</li>
+        <li><span class="swatch swatch-old"></span>total only, no split reported</li>
+      </ul>
+      <div class="chart" id="chart-precip"></div>
+
+      <div class="split">
+        <div>
+          <h3>Snowfall</h3>
+          <p class="caption">Depth of snow that fell each year, before melting.</p>
+          <div class="chart" id="chart-snow"></div>
+        </div>
+        <div>
+          <h3>Monthly normals</h3>
+          <p class="caption">Average precipitation per month, 1961-1990 against 1991-2020.</p>
+          <ul class="legend">
+            <li><span class="swatch swatch-old"></span>1961-1990</li>
+            <li><span class="swatch swatch-new"></span>1991-2020</li>
+          </ul>
+          <div class="chart" id="chart-clim"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Cities compared</h2>
+      <p class="caption">The 10-year mean anomaly for each city on the same scale; the other four cities are drawn in grey behind.</p>
+      <div class="multiples" id="chart-compare"><p class="note">Loading the other cities...</p></div>
+
+      <h3>Trends and records</h3>
+      <div class="scroll-x" tabindex="0">
+        <table class="records">
+          <caption class="visually-hidden">Warming trend and records for each city</caption>
+          <thead>
+            <tr>
+              <th scope="col">City</th>
+              <th scope="col" class="num">Trend since 1953<br><span class="unit">°C / decade</span></th>
+              <th scope="col" class="num">Since 1980<br><span class="unit">°C / decade</span></th>
+              <th scope="col">Warmest year</th>
+              <th scope="col">Hottest day</th>
+              <th scope="col">Coldest day</th>
+              <th scope="col">Wettest day</th>
+              <th scope="col">Snowiest day</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="panel about" id="about">
+    <h2>About the data</h2>
+    <p id="about-source"></p>
+    <dl class="facts" id="about-facts"></dl>
+    <h3>Days with a temperature reading, <span class="city-name"></span></h3>
+    <div class="chart" id="chart-complete"></div>
+    <p class="note" id="gap-note"></p>
+  </footer>
+</body>
+</html>
