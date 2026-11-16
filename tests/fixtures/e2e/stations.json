@@ -1,0 +1,27 @@
+{
+  "cities": [
+    {
+      "slug": "testville",
+      "name": "Testville",
+      "province": "NS",
+      "lat": 44.9,
+      "lon": -63.5,
+      "segments": [
+        {
+          "stn_id": 100,
+          "climate_id": "0000100",
+          "name": "TESTVILLE A",
+          "first_year": 1990,
+          "last_year": 2000
+        },
+        {
+          "stn_id": 200,
+          "climate_id": "0000200",
+          "name": "TESTVILLE INTL A",
+          "first_year": 2000,
+          "last_year": null
+        }
+      ]
+    }
+  ]
+}

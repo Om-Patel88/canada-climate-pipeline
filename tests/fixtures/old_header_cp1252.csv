@@ -1,0 +1,4 @@
+"Date/Time","Year","Month","Day","Station Name","Mean Temp (°C)","Mean Temp Flag","Max Temp (°C)","Max Temp Flag","Min Temp (°C)","Min Temp Flag","Total Precip (mm)","Total Precip Flag","Total Rain (mm)","Total Rain Flag","Total Snow (cm)","Total Snow Flag","Snow on Grnd (cm)","Snow on Grnd Flag","Spd of Max Gust(km/h)","Spd of Max Gust Flag"
+"1960-07-01","1960","07","01","OLD STATION","18.3","","24.4","","12.2","","3.0","","3.0","","0.0","","","","44",""
+"1960-07-02","1960","07","02","OLD STATION","","M","26.1","","13.9","","0.0","T","0.0","T","0.0","","","","",""
+"1960-07-03","1960","07","03","OLD STATION","","","","","","","","","","","","","","","",""
